@@ -41,6 +41,7 @@ function App() {
   const [notice, setNotice] = useState('')
 
   const loadProducts = async () => {
+    if (DEMO) { setProducts(DEMO_PRODUCTS); setCatalogError(''); return }
     try { setProducts(await call('/products')); setCatalogError('') }
     catch (e) { if (DEMO) { setProducts(DEMO_PRODUCTS); setCatalogError('') } else setCatalogError(e.message); }
   }
@@ -89,7 +90,7 @@ function App() {
         {!catalogError && products.length === 0 && <p className="empty-menu">Our oven is warming up. The menu will be here in a moment.</p>}
       </section>
       <section className="promise-band" id="story"><span className="promise-flower">✿</span><p className="eyebrow">A NOTE FROM OUR KITCHEN</p><h2>Not made in a factory.<br /><em>Made with feeling.</em></h2><p>We believe the best bakes start with good ingredients, a warm oven, and nowhere else you'd rather be. Everything is made in little batches, right here at home.</p><div className="signature">With love, from our oven <span>♡</span></div></section>
-      <footer className="site-footer"><a className="brand" href="#top"><span className="brand-mark">lo</span><span>LITTLE OVEN<small>HOME BAKED WITH LOVE</small></span></a><span>Small batches, big love. © {new Date().getFullYear()}</span><a href="#admin">Bakery admin ↗</a></footer>
+      <footer className="site-footer"><a className="brand" href="#top"><span className="brand-mark">lo</span><span>LITTLE OVEN<small>HOME BAKED WITH LOVE</small></span></a><span>Small batches, big love. © {new Date().getFullYear()}</span>{!DEMO && <a href="#admin">Bakery admin ↗</a>}</footer>
     </>}
 
     {notice && <div className="toast" role="status">{notice}</div>}
